@@ -1,38 +1,123 @@
-.App {
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.app-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  background-color: white;
+  animation: fadeIn 0.8s ease;
+}
+.app-container.dark {
+  background-color: #1e1e1e;
+  box-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+
+h1.animated-title {
   text-align: center;
+  margin-bottom: 20px;
+  animation: fadeIn 1s ease;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.task-form {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+  animation: fadeIn 1s ease;
+}
+.task-form input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.task-form button {
+  padding: 10px 20px;
+  background-color: #5b72f2;
   color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.task-form button:hover {
+  background-color: #3a53c4;
 }
 
-.App-link {
-  color: #61dafb;
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  animation: fadeIn 1.2s ease;
+}
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  background: #f0f0f0;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+.task-item:hover {
+  transform: scale(1.02);
+  background-color: #e0e0e0;
+}
+.task-item.completed span {
+  text-decoration: line-through;
+  color: gray;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.task-list button {
+  background: #ff4d4f;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
 }
+.task-list button:hover {
+  background: #d9363e;
+}
+
+.dark-mode-toggle {
+  float: right;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #333;
+  color: #fff;
+  transition: transform 0.2s;
+}
+.dark-mode-toggle:hover {
+  transform: scale(1.05);
+}
+
+.progress-bar {
+  width: 100%;
+  background: #ddd;
+  height: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #5b72f2;
+  transition: width 0.5s ease-in-out;
+}
+
+.progress-label {
+  text-align: right;
+  font-size: 0.9em;
+  margin-top: 4px;
+  color: #666;
+}
+
